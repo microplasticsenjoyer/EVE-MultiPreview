@@ -30,6 +30,9 @@
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <ApplicationIcon>Icon.ico</ApplicationIcon>
+    <!-- The cross-platform projects live in subfolders; keep their sources and
+         build output out of this project's default globs. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Core/**;Linux/**;tests/**;packaging/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>

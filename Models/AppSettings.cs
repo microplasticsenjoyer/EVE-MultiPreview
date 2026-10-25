@@ -438,6 +438,8 @@ public class AppSettings
     public bool IncludeNpcDamage { get; set; } = false;
 
     // ── Color Parsing Utility ────────────────────────────────────────
+    // WPF-only: the Linux companion links this file through EveMultiPreview.Core.
+#if WINDOWS
     /// <summary>
     /// Parse color strings in multiple formats: rgb(r,g,b), #RRGGBB, 0xRRGGBB.
     /// Returns a WPF Color. Matches AHK Propertys.ahk convertToHex behavior.
@@ -474,6 +476,7 @@ public class AppSettings
             return fallback;
         }
     }
+#endif
 }
 
 // ── Sub-Models ──────────────────────────────────────────────────────

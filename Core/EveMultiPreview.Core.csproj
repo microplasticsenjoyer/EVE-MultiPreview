@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Cross-platform slice of EVE MultiPreview: log monitoring, alert patterns, stat
+       tracking and the settings model. It LINKS the shared source files where they
+       already live instead of moving them, so the Windows app keeps compiling them
+       directly and merges from upstream stay clean. Anything WPF-only inside a shared
+       file is fenced with #if WINDOWS (defined automatically for the Windows TFM). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>EveMultiPreview</RootNamespace>
+    <AssemblyName>EveMultiPreview.Core</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Models\*.cs" Link="Models\%(Filename)%(Extension)" />
+    <Compile Include="..\Converters\BoolOrIntConverter.cs" Link="Converters\BoolOrIntConverter.cs" />
+    <Compile Include="..\Converters\StringFallbackConverter.cs" Link="Converters\StringFallbackConverter.cs" />
+    <Compile Include="..\Services\AlertPatterns.cs" Link="Services\AlertPatterns.cs" />
+    <Compile Include="..\Services\DiagnosticsService.cs" Link="Services\DiagnosticsService.cs" />
+    <Compile Include="..\Services\LogMonitorService.cs" Link="Services\LogMonitorService.cs" />
+    <Compile Include="..\Services\SettingsService.cs" Link="Services\SettingsService.cs" />
+    <Compile Include="..\Services\StatTrackerService.cs" Link="Services\StatTrackerService.cs" />
+    <!-- Core's own files (not shared with the Windows app). -->
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Same resource name the Windows app embeds, so AlertPatterns finds it unchanged. -->
+    <EmbeddedResource Include="..\Resources\alert_patterns.json" LogicalName="EveMultiPreview.Resources.alert_patterns.json" />
+  </ItemGroup>
+
+</Project>

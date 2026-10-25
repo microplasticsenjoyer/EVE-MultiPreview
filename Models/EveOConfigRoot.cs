@@ -219,6 +219,7 @@ public class EveOConfigRoot
         if (string.IsNullOrWhiteSpace(colorName)) return fallback;
         if (colorName.StartsWith("#")) return colorName;
 
+#if WINDOWS // named-colour lookup is WPF; the Linux companion never migrates EVE-O configs
         try
         {
             var converted = System.Windows.Media.ColorConverter.ConvertFromString(colorName);
@@ -231,6 +232,7 @@ public class EveOConfigRoot
         {
             // Fallback for custom undefined colors
         }
+#endif
         return fallback;
     }
 }

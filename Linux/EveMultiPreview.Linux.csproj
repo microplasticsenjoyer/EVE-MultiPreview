@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Linux companion: alerts, sounds, desktop notifications and stats from the EVE logs
+       of a Proton/Wine install. Pairs with a Linux thumbnail tool (e.g. EVE Preview
+       Manager); it does not draw thumbnails or switch clients itself. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>EveMultiPreview.Linux</RootNamespace>
+    <AssemblyName>eve-multipreview</AssemblyName>
+    <Version>0.1.0</Version>
+    <Description>EVE MultiPreview Linux companion - alerts and stats from EVE logs</Description>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.22" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\EveMultiPreview.Core.csproj" />
+  </ItemGroup>
+
+</Project>
