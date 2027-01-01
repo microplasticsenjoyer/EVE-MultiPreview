@@ -24,7 +24,7 @@ public static class EveLogs
     /// <summary>S8: where EVE's Windows profile keeps EVE's own settings (%LOCALAPPDATA%\CCP\EVE inside the prefix), for the same
     /// profiles in the same order as the logs.</summary>
     public static IEnumerable<string> ProtonSettingsRoots(string home) =>
-        WinePrefixes.UserFolders(home).Select(user => Path.Combine(user, "AppData/Local/CCP/EVE"));
+        WinePrefixes.UserFolders(home).Select(user => user + "/AppData/Local/CCP/EVE");
 
     /// <summary>S8: EveManagerService.FindEveDir for Linux (Tools › EVE settings): a folder the player chose is taken as on
     /// Windows (a settings_* profile means its parent); otherwise the install folder in the first profile that has one,

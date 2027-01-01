@@ -7,7 +7,8 @@ namespace EveMultiPreview.Linux;
 /// written.</summary>
 public static class WinePrefixes
 {
-    private const string EveSteamApp = "8500";
+    /// <summary>The profile Proton makes for EVE (Steam app 8500), in the Steam library the game is in.</summary>
+    private const string ProtonUser = "steamapps/compatdata/8500/pfx/drive_c/users/steamuser";
 
     private static readonly Regex LibraryPath = new("\"path\"\\s+\"((?:[^\"\\\\]|\\\\.)*)\"", RegexOptions.Compiled);
 
@@ -38,7 +39,7 @@ public static class WinePrefixes
     public static IReadOnlyList<string> UserFolders(string home)
     {
         var users = SteamRoots(home).SelectMany(SteamLibraries)
-            .Select(library => Path.Combine(library, "steamapps/compatdata", EveSteamApp, "pfx/drive_c/users/steamuser")).ToList();
+            .Select(library => Path.Combine(library, ProtonUser)).ToList();
         // Outside Steam the profile carries the Linux user's name, or another one: every folder there is taken.
         var prefixes = SubFolders(Path.Combine(home, "Games"))   // Lutris
             .Concat(SubFolders(Path.Combine(home, ".local/share/bottles/bottles")))

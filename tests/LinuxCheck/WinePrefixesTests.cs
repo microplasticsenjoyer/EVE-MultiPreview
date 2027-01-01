@@ -38,9 +38,14 @@ public sealed class WinePrefixesTests : IDisposable
         File.WriteAllText(Path.Combine(Steam, "steamapps/libraryfolders.vdf"), "\"libraryfolders\"\n{\n" + string.Concat(entries) + "}\n");
     }
 
-    private (string Chat, string Game) Found(AppSettings? s = null) => EveLogs.Folders(s ?? new AppSettings(), Home);
+    // GetFullPath on both sides: CI runs these on Windows, where the same folder can be written with / or \.
+    private (string Chat, string Game) Found(AppSettings? s = null)
+    {
+        var (chat, game) = EveLogs.Folders(s ?? new AppSettings(), Home);
+        return (chat.Length > 0 ? Path.GetFullPath(chat) : "", game.Length > 0 ? Path.GetFullPath(game) : "");
+    }
 
-    private static (string, string) In(string logs) => (Path.Combine(logs, "Chatlogs"), Path.Combine(logs, "Gamelogs"));
+    private static (string, string) In(string logs) => (Path.GetFullPath(Path.Combine(logs, "Chatlogs")), Path.GetFullPath(Path.Combine(logs, "Gamelogs")));
 
     [Fact]
     public void NothingInstalled_FindsNothing() => Assert.Equal(("", ""), Found());
@@ -69,7 +74,7 @@ public sealed class WinePrefixesTests : IDisposable
         MakeLogs(ProtonUser(Steam), daysAgo: 30);
         var lutris = Path.Combine(Home, "Games/eve-online/drive_c/users/me");
         Assert.Equal(In(MakeLogs(lutris)), Found());
-        Assert.StartsWith(lutris, EveLogs.ProtonSettingsRoots(Home).First());
+        Assert.StartsWith(Path.GetFullPath(lutris), Path.GetFullPath(EveLogs.ProtonSettingsRoots(Home).First()));
     }
 
     [Fact]
