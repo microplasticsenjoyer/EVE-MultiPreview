@@ -102,6 +102,7 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         RunMarker.PreviousUncleanStart = _runMarker.Begin(DateTime.Now);
         DiagnosticsService.Initialize();   // the Logs folder the debug logs are written in (App › Diagnostics)
         DiagnosticsService.GlobalSettings = S;
+        StartWithWindows.RefreshPath();   // as App.xaml.cs: login starts the copy that ran last
         AppDomain.CurrentDomain.ProcessExit += (_, _) => _runMarker?.End();   // a SIGTERM (logging out) is a clean end too
         Console.WriteLine($"EVE MultiPreview for Linux: settings {AppPaths.SettingsPath}; looking for windows titled \"{_clients.TitlePrefix}…\" "
             + $"(Composite: {(_clients.HasComposite ? "yes" : "no, covered clients will not show")}; scaling on the X server: {(_clients.ScalesOnServer ? "yes" : "no")})");

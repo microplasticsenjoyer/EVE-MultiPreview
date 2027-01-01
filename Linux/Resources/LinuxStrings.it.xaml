@@ -8,7 +8,7 @@
     <sys:String x:Key="L.Linux.PressKey">Premi un tasto…</sys:String>
     <sys:String x:Key="L.Linux.NotSet">Non impostato</sys:String>
     <sys:String x:Key="L.Linux.KeyRefused">Questo tasto non può essere usato</sys:String>
-    <sys:String x:Key="L.Linux.FolderNote">Se lasciato vuoto, i log vengono cercati nella cartella Steam (Proton) di EVE Online.</sys:String>
+    <sys:String x:Key="L.Linux.FolderNote">Se lasciato vuoto, i log di EVE vengono cercati in Steam (Proton), Lutris, Bottles e Wine.</sys:String>
     <sys:String x:Key="L.Linux.ImportTitle">Impostazioni dall'app per Windows</sys:String>
     <sys:String x:Key="L.Linux.ImportPick">Scegli l'EVE MultiPreview.json dell'app per Windows</sys:String>
     <sys:String x:Key="L.Linux.Import">Importa le impostazioni da Windows…</sys:String>
@@ -62,7 +62,9 @@
     <sys:String x:Key="L.Linux.Help.ClientStops">**Client non risponde** scatta quando la finestra di un client non ha risposto per 30 secondi, una volta per ogni blocco. Serve un personaggio connesso su quel client. È un avviso critico, quindi Non disturbare lascia passare il suo suono, a meno che tu non l'abbia cambiato.&#x0A;&#x0A;**Client chiuso inaspettatamente** non è disponibile su Linux: Linux non dice a MultiPreview come è terminato un client che non ha avviato, quindi un crash sembra un'uscita normale.</sys:String>
     <sys:String x:Key="L.Linux.Help.Language">**Automatico** usa la lingua del tuo desktop se MultiPreview la supporta, altrimenti l'inglese.&#x0A;&#x0A;Le traduzioni diverse dall'inglese sono state redatte da una macchina. Se qualcosa suona male, dillo su GitHub e verrà corretto nella prossima versione.&#x0A;&#x0A;**Dimensione della finestra delle impostazioni** cambia solo questa finestra, non le miniature.</sys:String>
     <sys:String x:Key="L.Linux.Help.GeneralIntro">Scegli la lingua, quanto è grande questa finestra e cosa fa MultiPreview all'avvio.</sys:String>
-    <sys:String x:Key="L.Linux.Help.Startup">**All'avvio di MultiPreview** decide se si apre anche questa finestra. Scegli ridotta a icona per averla pronta senza coprire EVE.&#x0A;&#x0A;Per avviare MultiPreview all'accesso, aggiungilo ai programmi ad avvio automatico del tuo desktop.</sys:String>
+    <sys:String x:Key="L.Linux.Help.Startup">**All'avvio di MultiPreview** decide se si apre anche questa finestra. Scegli ridotta a icona per averla pronta senza coprire EVE.&#x0A;&#x0A;**Avvia all'accesso** aggiunge MultiPreview ai programmi ad avvio automatico del tuo desktop. Disattivalo prima di eliminare il programma.</sys:String>
+    <sys:String x:Key="L.Linux.StartAtLogin">Avvia all'accesso</sys:String>
+    <sys:String x:Key="L.Linux.StartAtLogin.Desc">Avvia MultiPreview nell'area di notifica quando accedi al tuo desktop.</sys:String>
     <sys:String x:Key="L.Linux.Help.Severity">Ogni evento è **critico**, **avviso** o **info**. Ogni gravità ha un colore, una velocità di lampeggio e la scelta se i suoi avvisi mostrano una notifica del desktop. Gli avvisi info non lampeggiano: restano fissi.</sys:String>
     <sys:String x:Key="L.Linux.Help.Clicks">Un clic semplice passa a quel client. **Ctrl+clic** (l'uno o l'altro tasto Ctrl) e **Maiusc+clic** possono invece minimizzarlo o saltarlo nel ciclo. Ctrl è anche il tasto di aggancio bersaglio di EVE, quindi scegli ciò che si adatta al tuo modo di giocare.&#x0A;&#x0A;**Usa colori per personaggio** attiva i colori del bordo e del testo che imposti nella pagina di ogni personaggio.</sys:String>
     <!-- S7: the stats overlay -->

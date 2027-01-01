@@ -10,6 +10,11 @@
 
 </div>
 
+> **This is a fork** of [CJKondur/EVE-MultiPreview](https://github.com/CJKondur/EVE-MultiPreview), version **3.1.24.1** (upstream 3.1.24 plus the changes below). The badges and the download above are upstream's. What this fork adds, all on Linux:
+> - a package for [CachyOS and Arch](#cachyos-and-arch)
+> - EVE's logs and settings are also found in Steam libraries on other drives, Snap Steam, Lutris, Bottles and plain Wine
+> - a *Start when you log in* switch
+
 <!-- Screenshot idea: a few live thumbnails with an alert border and a toast, beside the settings window. -->
 
 EVE MultiPreview is a free app for players who run several EVE Online clients. It shows a live thumbnail of every client, switches between them with a click or a hotkey, and tells you when something happens in a client you aren't looking at: you're under attack, scrammed, decloaked, your cargo is full.
@@ -57,6 +62,32 @@ tar -xzf EVE.MultiPreview-linux-x64.tar.gz
 ```
 
 The archive holds one self-contained program and a `.desktop` entry. It uses the same settings format as the Windows app and can import a Windows settings file. See [Windows and Linux](#windows-and-linux) for what differs.
+
+#### CachyOS and Arch
+
+This fork has a package that builds the app from source:
+
+```bash
+git clone https://github.com/microplasticsenjoyer/EVE-MultiPreview.git
+cd EVE-MultiPreview/packaging/arch
+makepkg -si
+```
+
+Start **EVE MultiPreview** from the application menu, or run `eve-multipreview`. To update, run `git pull` and then `makepkg -si` in the same folder; the app's own one-click update can't replace a packaged copy. To remove it: `sudo pacman -R eve-multipreview-git`.
+
+If you used this fork's earlier Linux companion (`eve-multipreview-linux-git`), pacman offers to replace it. Its settings in `~/.config/eve-multipreview/` are not used or removed.
+
+#### KDE Plasma and Wayland
+
+- **Run EVE through XWayland**, which is Proton's default. MultiPreview can't see a client started with Proton's own Wayland mode (`PROTON_ENABLE_WAYLAND=1`).
+- **Thumbnails disappear behind a fullscreen client:** turn on *Settings → Thumbnails → Visibility → Keep thumbnails above fullscreen clients*.
+- **Hotkeys work while EVE is in front.** While a native Wayland window is in front (many browsers, for example) they may not; click a thumbnail instead.
+
+#### Where it looks for EVE
+
+Steam (also Flatpak and Snap, and every Steam library on other drives), Lutris (`~/Games`), Bottles and `~/.wine`. With several installs it reads the one EVE wrote logs to last. For a prefix anywhere else, choose the log folders under *Settings → Alerts → Events*.
+
+#### Optional tools
 
 Optional tools it uses when installed: `pactl` (per-client volume), `notify-send` (desktop notifications), `systemd-inhibit` (keep the screen awake), `xdg-open` (links and folders).
 

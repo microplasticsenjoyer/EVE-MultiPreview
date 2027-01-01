@@ -8,7 +8,7 @@
     <sys:String x:Key="L.Linux.PressKey">Нажмите клавишу…</sys:String>
     <sys:String x:Key="L.Linux.NotSet">Не задано</sys:String>
     <sys:String x:Key="L.Linux.KeyRefused">Эту клавишу нельзя использовать</sys:String>
-    <sys:String x:Key="L.Linux.FolderNote">Если поле пусто, логи ищутся в папке Steam (Proton) игры EVE Online.</sys:String>
+    <sys:String x:Key="L.Linux.FolderNote">Если поле пусто, логи EVE ищутся в Steam (Proton), Lutris, Bottles и Wine.</sys:String>
     <sys:String x:Key="L.Linux.ImportTitle">Настройки из приложения для Windows</sys:String>
     <sys:String x:Key="L.Linux.ImportPick">Выберите файл EVE MultiPreview.json из приложения для Windows</sys:String>
     <sys:String x:Key="L.Linux.Import">Импорт настроек из Windows…</sys:String>
@@ -62,7 +62,9 @@
     <sys:String x:Key="L.Linux.Help.ClientStops">**Клиент не отвечает** срабатывает, когда окно клиента не отвечало 30 секунд, один раз на каждое зависание. Нужен персонаж, вошедший в этом клиенте. Это критическое оповещение, поэтому «Не беспокоить» пропускает его звук, если вы это не меняли.&#x0A;&#x0A;**Клиент неожиданно закрылся** в Linux недоступно: Linux не сообщает MultiPreview, как завершился клиент, который запустил не он, поэтому сбой выглядит так же, как выход.</sys:String>
     <sys:String x:Key="L.Linux.Help.Language">**Автоматически** использует язык вашего рабочего стола, если он есть в MultiPreview, иначе английский.&#x0A;&#x0A;Переводы, кроме английского, составлены машиной. Если что-то звучит неправильно, сообщите на GitHub, и это исправят в следующем выпуске.&#x0A;&#x0A;**Размер окна настроек** меняет только это окно, а не миниатюры.</sys:String>
     <sys:String x:Key="L.Linux.Help.GeneralIntro">Выберите язык, размер этого окна и что MultiPreview делает при запуске.</sys:String>
-    <sys:String x:Key="L.Linux.Help.Startup">**При запуске MultiPreview** определяет, открывается ли и это окно. Выберите свёрнутым, чтобы оно было наготове и не закрывало EVE.&#x0A;&#x0A;Чтобы MultiPreview запускался при входе в систему, добавьте его в программы автозапуска вашего рабочего стола.</sys:String>
+    <sys:String x:Key="L.Linux.Help.Startup">**При запуске MultiPreview** определяет, открывается ли и это окно. Выберите свёрнутым, чтобы оно было наготове и не закрывало EVE.&#x0A;&#x0A;**Запускать при входе в систему** добавляет MultiPreview в программы автозапуска вашего рабочего стола. Выключите перед удалением программы.</sys:String>
+    <sys:String x:Key="L.Linux.StartAtLogin">Запускать при входе в систему</sys:String>
+    <sys:String x:Key="L.Linux.StartAtLogin.Desc">Запускать MultiPreview в трее при входе в рабочий стол.</sys:String>
     <sys:String x:Key="L.Linux.Help.Severity">Каждое событие — **критическое**, **предупреждение** или **информация**. У каждой важности есть цвет, скорость мигания и выбор, показывают ли её оповещения уведомление рабочего стола. Информационные оповещения не мигают: они горят ровно.</sys:String>
     <sys:String x:Key="L.Linux.Help.Clicks">Обычный щелчок переключает на этот клиент. **Ctrl+щелчок** (любая клавиша Ctrl) и **Shift+щелчок** могут вместо этого свернуть его или пропускать его при переключении. Ctrl — это ещё и клавиша захвата цели в EVE, так что выберите то, что подходит вашему стилю игры.&#x0A;&#x0A;**Цвета для каждого персонажа** включает цвета рамки и текста, которые вы задаёте на странице каждого персонажа.</sys:String>
     <!-- S7: the stats overlay -->

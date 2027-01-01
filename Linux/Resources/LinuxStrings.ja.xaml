@@ -8,7 +8,7 @@
     <sys:String x:Key="L.Linux.PressKey">キーを押してください…</sys:String>
     <sys:String x:Key="L.Linux.NotSet">未設定</sys:String>
     <sys:String x:Key="L.Linux.KeyRefused">そのキーは使えません</sys:String>
-    <sys:String x:Key="L.Linux.FolderNote">空のままにすると、EVE Online の Steam（Proton）フォルダからログを探します。</sys:String>
+    <sys:String x:Key="L.Linux.FolderNote">空のままにすると、Steam（Proton）、Lutris、Bottles、Wine から EVE のログを探します。</sys:String>
     <sys:String x:Key="L.Linux.ImportTitle">Windows 版アプリの設定</sys:String>
     <sys:String x:Key="L.Linux.ImportPick">Windows 版アプリの EVE MultiPreview.json を選択</sys:String>
     <sys:String x:Key="L.Linux.Import">Windows から設定をインポート…</sys:String>
@@ -62,7 +62,9 @@
     <sys:String x:Key="L.Linux.Help.ClientStops">**クライアントが応答しない** は、クライアントのウィンドウが 30 秒間応答しないときに、固まるたびに 1 回発生します。そのクライアントにキャラクターがログインしている必要があります。重大なアラートなので、設定を変えていなければおやすみモードでも音が鳴ります。&#x0A;&#x0A;**クライアントが予期せず終了** は Linux では使えません。Linux は、MultiPreview が起動していないクライアントがどう終了したかを伝えないため、クラッシュも通常の終了と同じに見えます。</sys:String>
     <sys:String x:Key="L.Linux.Help.Language">**自動**は MultiPreview が対応していればデスクトップの言語を使い、なければ英語を使います。&#x0A;&#x0A;英語以外の翻訳は機械で下書きしたものです。不自然な箇所があれば GitHub でお知らせください。次のリリースで修正します。&#x0A;&#x0A;**設定ウィンドウのサイズ**はこのウィンドウだけを変え、サムネイルは変えません。</sys:String>
     <sys:String x:Key="L.Linux.Help.GeneralIntro">言語、このウィンドウの大きさ、MultiPreview の起動時の動作を選びます。</sys:String>
-    <sys:String x:Key="L.Linux.Help.Startup">**MultiPreview の起動時** は、このウィンドウも開くかどうかを決めます。最小化を選ぶと、EVE を隠さずにすぐ使えます。&#x0A;&#x0A;サインイン時に MultiPreview を起動するには、デスクトップの自動起動プログラムに追加してください。</sys:String>
+    <sys:String x:Key="L.Linux.Help.Startup">**MultiPreview の起動時** は、このウィンドウも開くかどうかを決めます。最小化を選ぶと、EVE を隠さずにすぐ使えます。&#x0A;&#x0A;**ログイン時に起動** は、MultiPreview をデスクトップの自動起動プログラムに追加します。プログラムを削除する前にオフにしてください。</sys:String>
+    <sys:String x:Key="L.Linux.StartAtLogin">ログイン時に起動</sys:String>
+    <sys:String x:Key="L.Linux.StartAtLogin.Desc">デスクトップにログインしたときに、MultiPreview をトレイに起動します。</sys:String>
     <sys:String x:Key="L.Linux.Help.Severity">どのイベントも **重大**、**警告**、**情報** のいずれかです。重大度ごとに色、点滅の速さ、そのアラートでデスクトップ通知を表示するかどうかを設定できます。情報アラートは点滅せず、点灯したままです。</sys:String>
     <sys:String x:Key="L.Linux.Help.Clicks">普通のクリックでそのクライアントに切り替えます。**Ctrl+クリック**（左右どちらの Ctrl キーでも可）と **Shift+クリック** では、代わりに最小化したり、巡回で飛ばしたりできます。Ctrl は EVE のターゲットロックのキーでもあるので、遊び方に合うものを選んでください。&#x0A;&#x0A;**キャラクターごとの色を使う** をオンにすると、各キャラクターのページで設定した枠と文字の色が使われます。</sys:String>
     <!-- S7: the stats overlay -->

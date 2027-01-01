@@ -7,7 +7,7 @@
     <sys:String x:Key="L.Linux.PressKey">Press a key…</sys:String>
     <sys:String x:Key="L.Linux.NotSet">Not set</sys:String>
     <sys:String x:Key="L.Linux.KeyRefused">That key can't be used</sys:String>
-    <sys:String x:Key="L.Linux.FolderNote">Left empty, the logs are looked for in the Steam (Proton) folder of EVE Online.</sys:String>
+    <sys:String x:Key="L.Linux.FolderNote">Left empty, EVE's logs are looked for in Steam (Proton), Lutris, Bottles and Wine.</sys:String>
     <sys:String x:Key="L.Linux.ImportTitle">Settings from the Windows app</sys:String>
     <sys:String x:Key="L.Linux.ImportPick">Choose the Windows app's EVE MultiPreview.json</sys:String>
     <sys:String x:Key="L.Linux.Import">Import settings from Windows…</sys:String>
@@ -61,7 +61,9 @@
     <sys:String x:Key="L.Linux.Help.ClientStops">**Client not responding** is raised when a client's window has not answered for 30 seconds, once for each freeze. It needs a character logged in on that client. It is a critical alert, so do not disturb lets its sound through unless you changed that.&#x0A;&#x0A;**Client closed unexpectedly** is not available on Linux: Linux does not tell MultiPreview how a client it did not start ended, so a crash looks the same as quitting.</sys:String>
     <sys:String x:Key="L.Linux.Help.Language">**Automatic** uses your desktop's language when MultiPreview has it, and English otherwise.&#x0A;&#x0A;Translations other than English were drafted by machine. If something reads wrong, say so on GitHub and it gets fixed in the next release.&#x0A;&#x0A;**Settings window size** only changes this window, not the thumbnails.</sys:String>
     <sys:String x:Key="L.Linux.Help.GeneralIntro">Choose the language, how big this window is, and what MultiPreview does when it starts.</sys:String>
-    <sys:String x:Key="L.Linux.Help.Startup">**When MultiPreview starts** decides whether this window opens too. Choose minimized to have it ready without covering EVE.&#x0A;&#x0A;To start MultiPreview when you sign in, add it to your desktop's autostart programs.</sys:String>
+    <sys:String x:Key="L.Linux.Help.Startup">**When MultiPreview starts** decides whether this window opens too. Choose minimized to have it ready without covering EVE.&#x0A;&#x0A;**Start when you log in** adds MultiPreview to your desktop's autostart programs. Turn it off before deleting the program.</sys:String>
+    <sys:String x:Key="L.Linux.StartAtLogin">Start when you log in</sys:String>
+    <sys:String x:Key="L.Linux.StartAtLogin.Desc">Launch MultiPreview to the tray when you log in to your desktop.</sys:String>
     <sys:String x:Key="L.Linux.Help.Severity">Every event is **critical**, **warning** or **info**. Each severity has a colour, a flash speed and a choice of whether its alerts show a desktop notification. Info alerts don't blink: they stay steady.</sys:String>
     <sys:String x:Key="L.Linux.Help.Clicks">A plain click switches to that client. **Ctrl+click** (either Ctrl key) and **Shift+click** can minimize it or skip it when cycling instead. Ctrl is also EVE's lock-target key, so pick what suits how you play.&#x0A;&#x0A;**Use per-character colours** turns on the border and text colours you set on each character's page.</sys:String>
     <!-- S7: the stats overlay -->

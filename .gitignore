@@ -65,3 +65,7 @@ WHEN-HOME.md
 .git-rewrite/
 /Linux/bin
 /Linux/obj
+
+# The Arch package (packaging/arch): what makepkg leaves beside the PKGBUILD
+packaging/arch/*
+!packaging/arch/PKGBUILD

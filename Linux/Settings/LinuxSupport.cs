@@ -39,7 +39,7 @@ internal static class LinuxSupport
         ["home.monitor"] = S,                 // PreferredMonitor: Previews.Place / TargetWorkArea (S6)
         ["home.alertAttack"] = S, ["home.alertScram"] = S, ["home.alertDecloak"] = S, ["home.alertFleet"] = S, ["home.alertSound"] = S,
         ["home.quickActions"] = S,            // Linux/Settings/MoreEditors.cs (S3b)
-        ["home.startWithWindows"] = W,        // the Windows Run registry key
+        ["home.startWithWindows"] = S,        // Linux/Shims/StartWithWindows.cs: the desktop's autostart folder
 
         // ── Clients › Characters ──
         ["clients.characters.table"] = S, ["clients.characters.customColors"] = S,
@@ -60,6 +60,7 @@ internal static class LinuxSupport
         ["clients.hotkeys.quickSwitch"] = S,   // S8: Linux/QuickSwitchWindow.cs over the shared QuickSwitchLayout (Previews.ToggleQuickSwitch)
         ["clients.hotkeys.undo"] = S, ["clients.hotkeys.redo"] = S,   // Previews.UndoLayout / RedoLayout (S6)
         ["clients.hotkeys.profileNext"] = S, ["clients.hotkeys.profilePrevious"] = S, ["clients.hotkeys.closeAll"] = S,   // (S3b)
+        ["clients.hotkeys.muteAll"] = S, ["clients.hotkeys.unmuteAll"] = S,   // Previews.MuteAllGameAudio / UnmuteAllGameAudio (#124)
         ["clients.hotkeys.sheet"] = S,        // S6: Linux/HotkeySheetWindow.cs
         ["clients.hotkeys.openSettings"] = S, // (S3b)
         ["clients.hotkeys.hideAll"] = S, ["clients.hotkeys.hidePip"] = S, ["clients.hotkeys.hideCrops"] = S,
@@ -202,7 +203,7 @@ internal static class LinuxSupport
         ["app.general.language"] = S,
         ["app.general.scale"] = S,            // LinuxLooks.Scale: the settings window's size (S4)
         ["app.general.startupSettings"] = S,  // Previews.Start (S3b)
-        ["app.general.startWithWindows"] = W,
+        ["app.general.startWithWindows"] = S,   // as home.startWithWindows
         ["app.general.exitOnClose"] = S, ["app.general.minimizeToTray"] = S,   // Previews.OpenSettings
         ["app.general.notes"] = S,   // Alerts.Say
         ["app.general.keepAwake"] = S, ["app.general.downtime"] = S,   // LinuxKeepAwake (systemd-inhibit), Previews.FollowDowntime (S3b)
@@ -333,6 +334,10 @@ internal static class LinuxSupport
         ["L.Help.alerts.events.clientStops.Body"] = "L.Linux.Help.ClientStops",
         ["L.Help.app.general.language.Body"] = "L.Linux.Help.Language",
         ["L.Help.app.general.Intro"] = "L.Linux.Help.GeneralIntro",
+        ["L.S.app.general.startWithWindows"] = "L.Linux.StartAtLogin",
+        ["L.S.app.general.startWithWindows.Desc"] = "L.Linux.StartAtLogin.Desc",
+        ["L.S.home.startWithWindows"] = "L.Linux.StartAtLogin",
+        ["L.S.home.startWithWindows.Desc"] = "L.Linux.StartAtLogin.Desc",
         ["L.Help.app.general.startup.Title"] = "L.S.app.general.startupSettings",
         ["L.Help.app.general.startup.Body"] = "L.Linux.Help.Startup",
         ["L.Help.alerts.look.severity.Body"] = "L.Linux.Help.Severity",

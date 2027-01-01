@@ -17,7 +17,9 @@
     <RootNamespace>EveMultiPreview</RootNamespace>
     <!-- Program.Main hands a second start's command over before WPF loads, then starts App as WPF's own Main would. -->
     <StartupObject>EveMultiPreview.Program</StartupObject>
-    <Version>3.1.24</Version>
+    <!-- The fourth number counts this fork's changes on top of the upstream release the first three name. The app shows and
+         the updater compares only those three, so upstream's next release is still offered. -->
+    <Version>3.1.24.1</Version>
     <Description>EVE Online multi-client thumbnail preview manager</Description>
 
     <!-- Publish settings -->

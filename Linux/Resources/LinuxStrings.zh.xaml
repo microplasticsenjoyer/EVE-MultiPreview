@@ -8,7 +8,7 @@
     <sys:String x:Key="L.Linux.PressKey">请按下一个键…</sys:String>
     <sys:String x:Key="L.Linux.NotSet">未设置</sys:String>
     <sys:String x:Key="L.Linux.KeyRefused">无法使用该键</sys:String>
-    <sys:String x:Key="L.Linux.FolderNote">留空时，会在 EVE Online 的 Steam（Proton）文件夹中查找日志。</sys:String>
+    <sys:String x:Key="L.Linux.FolderNote">留空时，会在 Steam（Proton）、Lutris、Bottles 和 Wine 中查找 EVE 的日志。</sys:String>
     <sys:String x:Key="L.Linux.ImportTitle">来自 Windows 版的设置</sys:String>
     <sys:String x:Key="L.Linux.ImportPick">选择 Windows 版的 EVE MultiPreview.json</sys:String>
     <sys:String x:Key="L.Linux.Import">从 Windows 导入设置…</sys:String>
@@ -62,7 +62,9 @@
     <sys:String x:Key="L.Linux.Help.ClientStops">**客户端未响应**：客户端窗口 30 秒没有回应时触发，每次卡死触发一次。该客户端需要有已登录的角色。这是严重警报，所以除非你改过设置，勿扰模式会放行它的声音。&#x0A;&#x0A;**客户端意外关闭** 在 Linux 上不可用：Linux 不会告诉 MultiPreview 一个不是由它启动的客户端是如何结束的，所以崩溃看起来和正常退出一样。</sys:String>
     <sys:String x:Key="L.Linux.Help.Language">**自动**在 MultiPreview 支持时使用你桌面的语言，否则使用英语。&#x0A;&#x0A;除英语外的翻译由机器起草。如有不通顺之处，请在 GitHub 上反馈，将在下个版本修正。&#x0A;&#x0A;**设置窗口大小**只改变此窗口，不影响缩略图。</sys:String>
     <sys:String x:Key="L.Linux.Help.GeneralIntro">选择语言、此窗口的大小，以及 MultiPreview 启动时做什么。</sys:String>
-    <sys:String x:Key="L.Linux.Help.Startup">**MultiPreview 启动时** 决定是否同时打开此窗口。选择最小化可以让它随时可用又不遮挡 EVE。&#x0A;&#x0A;要在登录时启动 MultiPreview，请把它加入你桌面的自动启动程序。</sys:String>
+    <sys:String x:Key="L.Linux.Help.Startup">**MultiPreview 启动时** 决定是否同时打开此窗口。选择最小化可以让它随时可用又不遮挡 EVE。&#x0A;&#x0A;**登录时启动** 会把 MultiPreview 加入你桌面的自动启动程序。删除程序前请先关闭此项。</sys:String>
+    <sys:String x:Key="L.Linux.StartAtLogin">登录时启动</sys:String>
+    <sys:String x:Key="L.Linux.StartAtLogin.Desc">登录桌面时将 MultiPreview 启动到托盘。</sys:String>
     <sys:String x:Key="L.Linux.Help.Severity">每个事件都是 **严重**、**警告** 或 **信息**。每种严重程度都有颜色、闪烁速度，以及其警报是否显示桌面通知的选项。信息警报不闪烁：它们保持常亮。</sys:String>
     <sys:String x:Key="L.Linux.Help.Clicks">普通点击会切换到该客户端。**Ctrl+点击**（左右任一 Ctrl 键）和 **Shift+点击** 可以改为将其最小化，或在循环切换时跳过它。Ctrl 也是 EVE 的锁定目标键，请按你的玩法选择。&#x0A;&#x0A;**使用每个角色的专属颜色** 会启用你在每个角色页面上设置的边框和文字颜色。</sys:String>
     <!-- S7: the stats overlay -->

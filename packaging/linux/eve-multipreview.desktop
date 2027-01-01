@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=EVE MultiPreview
+GenericName=EVE Online client switcher
+Comment=Live thumbnails and switching for EVE Online clients
+Exec=eve-multipreview
+Icon=eve-multipreview
+Terminal=false
+Categories=Game;Utility;
+Keywords=EVE;Online;multibox;thumbnails;alerts;Proton;

@@ -1,0 +1,54 @@
+# EVE MultiPreview for CachyOS, Arch and other Arch-based distributions.
+# Builds the commit that is checked out. From this folder:  makepkg -si
+pkgname=eve-multipreview-git
+pkgver=3.1.24.1
+pkgrel=1
+pkgdesc="Live thumbnails, switching and alerts for EVE Online clients under Proton or Wine"
+arch=('x86_64')
+url="https://github.com/microplasticsenjoyer/EVE-MultiPreview"
+license=('MIT')
+depends=('fontconfig' 'gcc-libs' 'glibc' 'icu' 'libice' 'libsm' 'libx11' 'libxcb' 'libxcursor' 'libxext' 'libxfixes' 'libxi' 'libxrandr' 'openssl')
+optdepends=('libnotify: desktop notifications'
+            'libpulse: alert sounds and per-client volume'
+            'pipewire-audio: alert sounds without libpulse'
+            'speech-dispatcher: spoken alerts'
+            'espeak-ng: spoken alerts without speech-dispatcher'
+            'xdg-utils: open links and folders')
+makedepends=('git' 'dotnet-sdk-10.0')
+provides=('eve-multipreview')
+conflicts=('eve-multipreview' 'eve-multipreview-linux')
+replaces=('eve-multipreview-linux-git')
+# A single-file .NET program carries its code behind the ELF part: strip would cut it off.
+options=('!strip' '!debug')
+_repo=$(git -C "${startdir:-$PWD}" rev-parse --show-toplevel)
+source=("eve-multipreview::git+file://$_repo#commit=$(git -C "$_repo" rev-parse HEAD)")
+sha256sums=('SKIP')
+
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+
+pkgver() {
+  cd eve-multipreview
+  printf '%s.r%s.g%s' "$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' EveMultiPreview.csproj)" \
+    "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd eve-multipreview
+  dotnet publish Linux/EveMultiPreview.Linux.csproj -c Release -o "$srcdir/publish" \
+    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+}
+
+check() {
+  cd eve-multipreview
+  dotnet test tests/EveMultiPreview.Linux.Tests.csproj --filter 'Category!=LocalOnly&Category!=KnownFailing'
+}
+
+package() {
+  install -Dm755 publish/eve-multipreview "$pkgdir/opt/eve-multipreview/eve-multipreview"
+  install -d "$pkgdir/usr/bin"
+  ln -s /opt/eve-multipreview/eve-multipreview "$pkgdir/usr/bin/eve-multipreview"
+  cd eve-multipreview
+  install -Dm644 packaging/linux/eve-multipreview.desktop -t "$pkgdir/usr/share/applications"
+  install -Dm644 packaging/linux/eve-multipreview.png -t "$pkgdir/usr/share/icons/hicolor/256x256/apps"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+}

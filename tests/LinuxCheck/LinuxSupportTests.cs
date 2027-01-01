@@ -55,7 +55,6 @@ public sealed class LinuxSupportTests : IDisposable
         Assert.Equal(new[] { "Scout" }, flashed);
     }
 
-    [Trait("Category", "KnownFailing")] // fails on main since #124/#125 (mute/volume alerts, per-profile PvE): the code changed, this test did not (clients.hotkeys.muteAll/unmuteAll need a Linux decision)
     [Fact]
     public void EveryRegistryCardIsClassified_AndNoClassificationIsStale()
     {
@@ -68,7 +67,6 @@ public sealed class LinuxSupportTests : IDisposable
             _out.WriteLine($"{group.Key}: {group.Count()}");
     }
 
-    [Trait("Category", "KnownFailing")] // fails on main since #124/#125 (mute/volume alerts, per-profile PvE): the code changed, this test did not (clients.hotkeys.muteAll/unmuteAll need a Linux decision)
     [Fact]
     public void ShownPagesHaveOnlySupportedCards_AndNoEmptySectionOrPage()
     {
@@ -83,7 +81,7 @@ public sealed class LinuxSupportTests : IDisposable
             }
         }
         // Mutation guard: the filter really removes something (a Windows-only card and a whole Windows-only page).
-        Assert.DoesNotContain(ShownItems(), i => i.Id == "home.startWithWindows");
+        Assert.DoesNotContain(ShownItems(), i => i.Id == "app.about.uninstallRow");
         Assert.DoesNotContain(LinuxSupport.Pages, p => p.Id == "perf.fps");
     }
 
@@ -179,7 +177,6 @@ public sealed class LinuxSupportTests : IDisposable
 
     /// <summary>A Supported setting is read by the Linux app outside its settings windows; a hidden one whose settings are
     /// all read now should probably be Supported (the tripwire for a Linux feature added later).</summary>
-    [Trait("Category", "KnownFailing")] // fails on main since #124/#125 (mute/volume alerts, per-profile PvE): the code changed, this test did not (clients.hotkeys.muteAll/unmuteAll need a Linux decision)
     [Fact]
     public void SupportedSettingsAreReadByTheLinuxApp_AndHiddenOnesAreNot()
     {
@@ -217,7 +214,7 @@ public sealed class LinuxSupportTests : IDisposable
     public void NoShownCardCanReachAStandInThatRefuses()
     {
         var refusing = RefusingMethods();
-        Assert.Contains(refusing, m => m.DeclaringType?.Name == "StartWithWindows");   // the scan finds the stand-ins
+        Assert.Contains(refusing, m => m.DeclaringType?.Name == "CleanUninstallActions");   // the scan finds the stand-ins
         _out.WriteLine("Refusing stand-ins: " + string.Join(", ", refusing.Select(IlReach.Name).OrderBy(n => n)));
         var failures = new List<string>();
         foreach (var item in ShownItems().DistinctBy(i => i.Id))
@@ -231,7 +228,7 @@ public sealed class LinuxSupportTests : IDisposable
         Assert.True(failures.Count == 0, string.Join("\n", failures));
 
         // A hidden Windows-only card does reach one (the scan can fail).
-        var start = RegistryItems().First(i => i.Id == "home.startWithWindows");
+        var start = RegistryItems().First(i => i.Id == "app.about.uninstallRow");
         var check = new IlReach(App, _ => true);
         foreach (var d in Delegates(start)) check.Add(d.Method);
         Assert.Contains(refusing, m => check.Run().Has(m));
