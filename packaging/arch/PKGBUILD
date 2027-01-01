@@ -1,7 +1,9 @@
 # EVE MultiPreview for CachyOS, Arch and other Arch-based distributions.
 # Builds the commit that is checked out. From this folder:  makepkg -si
 pkgname=eve-multipreview-git
-pkgver=3.1.24.1
+_repo=$(git -C "${startdir:-$PWD}" rev-parse --show-toplevel)
+# Worked out here, not in a pkgver() function: makepkg writes that one's answer into this file, which then blocks a git pull.
+pkgver=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$_repo/EveMultiPreview.csproj").r$(git -C "$_repo" rev-list --count HEAD).g$(git -C "$_repo" rev-parse --short HEAD)
 pkgrel=1
 pkgdesc="Live thumbnails, switching and alerts for EVE Online clients under Proton or Wine"
 arch=('x86_64')
@@ -20,17 +22,10 @@ conflicts=('eve-multipreview' 'eve-multipreview-linux')
 replaces=('eve-multipreview-linux-git')
 # A single-file .NET program carries its code behind the ELF part: strip would cut it off.
 options=('!strip' '!debug')
-_repo=$(git -C "${startdir:-$PWD}" rev-parse --show-toplevel)
 source=("eve-multipreview::git+file://$_repo#commit=$(git -C "$_repo" rev-parse HEAD)")
 sha256sums=('SKIP')
 
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
-
-pkgver() {
-  cd eve-multipreview
-  printf '%s.r%s.g%s' "$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' EveMultiPreview.csproj)" \
-    "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
-}
 
 build() {
   cd eve-multipreview
